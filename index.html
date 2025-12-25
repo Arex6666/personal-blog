@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的私人博客 - 记录生活，分享思考</title>
+    <meta name="description" content="我的个人博客，记录日常的思考、学习和生活点滴。分享技术、生活感悟和成长经历。">
+    <meta name="keywords" content="个人博客,技术博客,生活记录,思考分享">
+    <meta name="author" content="我的博客">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="我的私人博客">
+    <meta property="og:description" content="记录生活，分享思考">
+    <meta property="og:site_name" content="我的私人博客">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="我的私人博客">
+    <meta name="twitter:description" content="记录生活，分享思考">
+    
+    <!-- 搜索引擎优化 -->
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#home">我的博客</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">首页</a></li>
+                <li><a href="#articles" class="nav-link">文章</a></li>
+                <li><a href="#about" class="nav-link">关于</a></li>
+                <li><a href="#edit" class="nav-link">编辑</a></li>
+            </ul>
+            <button class="menu-toggle" aria-label="菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 主页 -->
+    <section id="home" class="section active">
+        <div class="container">
+            <div class="hero">
+                <h1 class="hero-title">欢迎来到我的博客</h1>
+                <p class="hero-subtitle">记录生活，分享思考</p>
+                <a href="#articles" class="btn-primary">浏览文章</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文章列表页 -->
+    <section id="articles" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">文章列表</h2>
+                <button class="btn-primary" onclick="showEditPage(null)">+ 新建文章</button>
+            </div>
+            <div class="articles-grid" id="articlesGrid">
+                <div class="loading">加载中...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文章详情页 -->
+    <section id="article-detail" class="section">
+        <div class="container">
+            <button class="back-btn" onclick="showArticles()">← 返回列表</button>
+            <article class="article-content" id="articleContent">
+                <!-- 文章内容将通过JavaScript动态生成 -->
+            </article>
+        </div>
+    </section>
+
+    <!-- 编辑页面 -->
+    <section id="edit" class="section">
+        <div class="container">
+            <h2 class="section-title" id="editTitle">新建文章</h2>
+            <form id="articleForm" class="edit-form">
+                <input type="hidden" id="articleId" value="">
+                
+                <div class="form-group">
+                    <label for="articleTitle">标题 *</label>
+                    <input type="text" id="articleTitle" name="title" required placeholder="输入文章标题">
+                </div>
+
+                <div class="form-group">
+                    <label for="articleTag">标签</label>
+                    <input type="text" id="articleTag" name="tag" placeholder="例如：生活、技术、思考">
+                </div>
+
+                <div class="form-group">
+                    <label for="articleContent">内容 *</label>
+                    <textarea id="articleContent" name="content" rows="15" required placeholder="输入文章内容，支持Markdown格式"></textarea>
+                    <small class="form-hint">提示：可以使用Markdown格式，支持插入图片和视频</small>
+                </div>
+
+                <div class="form-group">
+                    <label>上传图片</label>
+                    <div class="upload-area">
+                        <input type="file" id="imageUpload" name="image" accept="image/*" multiple>
+                        <label for="imageUpload" class="upload-label">
+                            <span>📷 选择图片</span>
+                        </label>
+                        <div id="imagePreview" class="preview-container"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>上传视频</label>
+                    <div class="upload-area">
+                        <input type="file" id="videoUpload" name="video" accept="video/*" multiple>
+                        <label for="videoUpload" class="upload-label">
+                            <span>🎥 选择视频</span>
+                        </label>
+                        <div id="videoPreview" class="preview-container"></div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">保存文章</button>
+                    <button type="button" class="btn-secondary" onclick="showArticles()">取消</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 关于页 -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">关于我</h2>
+                <button class="btn-secondary" onclick="editAbout()">编辑</button>
+            </div>
+            <div class="about-content" id="aboutContent">
+                <div class="about-text">
+                    <p>加载中...</p>
+                </div>
+            </div>
+            
+            <!-- 关于页编辑表单 -->
+            <div class="about-edit-form" id="aboutEditForm" style="display: none;">
+                <form id="aboutForm">
+                    <div class="form-group">
+                        <label for="aboutText">关于内容</label>
+                        <textarea id="aboutText" name="content" rows="10" placeholder="输入关于页面的内容"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">保存</button>
+                        <button type="button" class="btn-secondary" onclick="cancelEditAbout()">取消</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 我的私人博客. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

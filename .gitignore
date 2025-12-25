@@ -1,0 +1,6 @@
+node_modules/
+uploads/
+blog.db
+*.log
+.DS_Store
+
